@@ -257,8 +257,23 @@
 
   /* ---- D1 API ------------------------------------------------------- */
 
+  /* Accept only a bare http(s) origin, e.g. https://example.com.
+     This prevents a stray pasted password (or other text) in the admin API
+     field from breaking every fetch with "Failed to fetch". */
+  function validBase(v) {
+    v = clean(v).replace(/\/+$/, "");
+    if (!/^https?:\/\//i.test(v)) return "";
+    try {
+      var u = new URL(v);
+      if (u.protocol !== "http:" && u.protocol !== "https:") return "";
+      if (u.pathname !== "/" || u.search || u.hash || u.username || u.password) return "";
+      var origin = u.origin.replace(/\/+$/, "");
+      return v.toLowerCase() === origin.toLowerCase() ? origin : "";
+    } catch (e) { return ""; }
+  }
+
   function apiBase() {
-    var v = clean(cfg.apiBase).replace(/\/+$/, "");
+    var v = validBase(cfg.apiBase);
     if (v) return v;
     if (/^https?:/i.test(location.origin)) return location.origin;
     return "";
@@ -866,17 +881,21 @@
     var msg = $("[data-c-msg]", app);
     var rowsBox = $("[data-c-rows]", app);
     var token = sessionStorage.getItem("vc_token") || "";
-    baseInput.value = localStorage.getItem("vc_base") || apiBase();
+    /* Always talk to the current site's own API. A previously saved value
+       could contain a stray pasted password and break every request. */
+    if (localStorage.getItem("vc_base")) localStorage.removeItem("vc_base");
+    baseInput.value = apiBase();
+    baseInput.readOnly = true;
 
     function say(text, bad) {
       msg.textContent = text || "";
       msg.style.color = bad ? "#b3261e" : "var(--muted)";
     }
     function base() {
-      return clean(baseInput.value).replace(/\/+$/, "") || apiBase();
+      return apiBase();
     }
     function rememberBase() {
-      localStorage.setItem("vc_base", clean(baseInput.value));
+      /* The API address is automatic; nothing to remember. */
     }
     function call(path, opts) {
       opts = opts || {};
@@ -1015,7 +1034,11 @@
     var passInput = $("#co-pass", app);
     var msg = $("[data-co-msg]", app);
     var token = sessionStorage.getItem("vc_token") || "";
-    baseInput.value = localStorage.getItem("vc_base") || apiBase();
+    /* Always talk to the current site's own API. A previously saved value
+       could contain a stray pasted password and break every request. */
+    if (localStorage.getItem("vc_base")) localStorage.removeItem("vc_base");
+    baseInput.value = apiBase();
+    baseInput.readOnly = true;
 
     var fields = {
       brand: $("#co-brand", app),
@@ -1032,10 +1055,10 @@
       msg.style.color = bad ? "#b3261e" : "var(--muted)";
     }
     function base() {
-      return clean(baseInput.value).replace(/\/+$/, "") || apiBase();
+      return apiBase();
     }
     function rememberBase() {
-      localStorage.setItem("vc_base", clean(baseInput.value));
+      /* The API address is automatic; nothing to remember. */
     }
     function setFields(c) {
       Object.keys(fields).forEach(function (k) {
