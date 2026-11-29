@@ -28,7 +28,7 @@ window.VC_CONFIG = {
   apiBase: "",
 
   lang: "ru",
-  bilingual: false,
+  bilingual: true,
   showActions: false,
   showTopbar: false,
   showQr: false,

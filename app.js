@@ -16,43 +16,43 @@
 
   var I18N = {
     en: {
-      docTitle: "Visa voucher",
-      docSub: "Verification record",
-      h1: "Voucher verification",
-      issuedInline: "Issued",
+      docTitle: "Invitation",
+      docSub: "Invitation verification",
+      h1: "Invitation verification",
+      issuedInline: "Опубликовано / issued",
       footTextAlt: "Data is provided by the inviting party and matches the issued document.",
-      statusValid: "Voucher is valid",
-      statusValidSub: "Authentic document",
-      statusRevoked: "Voucher has been revoked",
-      statusRevokedSub: "Not valid for travel",
-      statusExpired: "Voucher has expired",
-      statusExpiredSub: "Validity period ended",
-      statusNotFound: "No voucher found",
-      statusNotFoundSub: "Unknown reference",
+      statusValid: "Invitation is valid",
+      statusValidSub: "Invitation is valid",
+      statusRevoked: "Invitation is revoked",
+      statusRevokedSub: "Invitation is revoked",
+      statusExpired: "Invitation has expired",
+      statusExpiredSub: "Invitation has expired",
+      statusNotFound: "Invitation not found",
+      statusNotFoundSub: "Invitation not found",
       secDocument: "Document",
       secHolder: "Traveller",
       secTrip: "Trip",
-      lblVoucherNo: "Voucher number",
-      lblIssuedBy: "Issuing organisation",
-      lblLicence: "Register / licence no.",
-      lblTaxId: "Tax ID",
-      lblSurname: "Surname",
-      lblGiven: "Given name",
-      lblPassport: "Passport number",
+      lblVoucherNo: "Invitation number",
+      lblIssuedBy: "Inviting organization",
+      lblLicence: "Tour operator register no.",
+      lblTaxId: "Taxpayer number (INN)",
+      lblSurname: "Surname (Latin)",
+      lblGiven: "Name (Latin)",
+      lblPassport: "Series and number of passport",
       lblDob: "Date of birth",
       lblGender: "Gender",
-      lblNationality: "Nationality",
-      lblMultiplicity: "Entry type",
-      lblEntry: "Planned entry",
-      lblExit: "Planned exit",
-      lblPurpose: "Purpose of trip",
-      lblStay: "Accommodation",
+      lblNationality: "Citizenship",
+      lblMultiplicity: "Trip multiplicity",
+      lblEntry: "Date of entry to the Russian Federation",
+      lblExit: "Date of departure from Russia",
+      lblPurpose: "Purpose of the trip",
+      lblStay: "Place of residence",
       lblNote: "Remark",
-      lblIssuedAt: "Issued",
+      lblIssuedAt: "Опубликовано / issued",
       lblVerifiedAt: "Checked",
       lblFingerprint: "Record fingerprint",
       qrNote: "Scan with a phone camera to open this record.",
-      footText: "This page is generated from the issuer's register and reflects the record as published. A record can be revoked at any time; always trust the result shown here rather than a printed copy.",
+      footText: "Data is provided by the inviting party and matches the issued document.",
       backToLookup: "Check another voucher",
       printBtn: "Print / save as PDF",
       searchTitle: "Verify a visa voucher",
@@ -128,43 +128,43 @@
       openAdmin: "Créateur de bons",
     },
     ru: {
-      docTitle: "Визовый ваучер",
-      docSub: "Запись проверки",
-      h1: "Проверка ваучера",
-      issuedInline: "Опубликовано",
+      docTitle: "Приглашение",
+      docSub: "Проверка приглашения",
+      h1: "Проверка приглашения",
+      issuedInline: "Опубликовано / issued",
       footTextAlt: "Data is provided by the inviting party and matches the issued document.",
-      statusValid: "Ваучер действителен",
-      statusValidSub: "Подлинный документ",
-      statusRevoked: "Ваучер отозван",
-      statusRevokedSub: "Недействителен для поездки",
-      statusExpired: "Срок действия ваучера истёк",
-      statusExpiredSub: "Период действия завершён",
-      statusNotFound: "Ваучер не найден",
-      statusNotFoundSub: "Неизвестная ссылка",
+      statusValid: "Приглашение действительно",
+      statusValidSub: "Invitation is valid",
+      statusRevoked: "Приглашение отозвано",
+      statusRevokedSub: "Invitation is revoked",
+      statusExpired: "Срок действия приглашения истёк",
+      statusExpiredSub: "Invitation has expired",
+      statusNotFound: "Приглашение не найдено",
+      statusNotFoundSub: "Invitation not found",
       secDocument: "Документ",
       secHolder: "Путешественник",
       secTrip: "Поездка",
-      lblVoucherNo: "Номер ваучера",
+      lblVoucherNo: "Номер приглашения",
       lblIssuedBy: "Принимающая организация",
-      lblLicence: "Реестровый номер",
+      lblLicence: "Реестровый номер туроператора",
       lblTaxId: "ИНН",
-      lblSurname: "Фамилия",
-      lblGiven: "Имя",
+      lblSurname: "Фамилия (латиницей)",
+      lblGiven: "Имя (латиницей)",
       lblPassport: "Серия и номер паспорта",
       lblDob: "Дата рождения",
       lblGender: "Пол",
       lblNationality: "Гражданство",
       lblMultiplicity: "Кратность поездки",
-      lblEntry: "Дата въезда",
-      lblExit: "Дата выезда",
+      lblEntry: "Дата въезда в Российскую Федерацию",
+      lblExit: "Дата выезда из Российской Федерации",
       lblPurpose: "Цель поездки",
       lblStay: "Место пребывания",
       lblNote: "Примечание",
-      lblIssuedAt: "Опубликовано",
+      lblIssuedAt: "Опубликовано / issued",
       lblVerifiedAt: "Проверено",
       lblFingerprint: "Отпечаток записи",
       qrNote: "Отсканируйте камерой телефона, чтобы открыть запись.",
-      footText: "Страница сформирована из реестра эмитента и отражает опубликованную запись. Запись может быть отозвана в любой момент; доверяйте результату на этой странице, а не бумажной копии.",
+      footText: "Данные предоставлены принимающей стороной и соответствуют выданному документу.",
       backToLookup: "Проверить другой ваучер",
       printBtn: "Печать / сохранить PDF",
       searchTitle: "Проверка визового ваучера",
@@ -232,7 +232,7 @@
     if (isNaN(d.getTime())) return s;
     function p(n) { return String(n).padStart(2, "0"); }
     return d.getUTCFullYear() + "-" + p(d.getUTCMonth() + 1) + "-" + p(d.getUTCDate()) +
-      " " + p(d.getUTCHours()) + ":" + p(d.getUTCMinutes()) + " UTC";
+      " " + p(d.getUTCHours()) + ":" + p(d.getUTCMinutes()) + ":" + p(d.getUTCSeconds()) + " UTC";
   }
 
   function maskPassport(v) {
@@ -369,7 +369,7 @@
   function row(labelKey, value, opts) {
     opts = opts || {};
     var alt = tAlt(labelKey);
-    return "<div><dt>" + esc(t(labelKey)) + (alt ? "<em>" + esc(alt) + "</em>" : "") + "</dt><dd" +
+    return "<div><dt>" + esc(t(labelKey)) + (alt ? "<span>" + esc(alt) + "</span>" : "") + "</dt><dd" +
       (opts.mono ? ' class="mono"' : "") + ">" + (opts.raw ? value : esc(dash(value))) + "</dd></div>";
   }
 
@@ -397,6 +397,62 @@
         resolve(group(hex));
       }).catch(function () { resolve(group(fnv(canonical))); });
     });
+  }
+
+  /* Short display form used by the invitation-style verification page:
+     "Single entry" -> "Single", etc. */
+  function tripMultiplicity(v) {
+    return clean(v).replace(/\s+entry$/i, "");
+  }
+
+  /* Invitation-style card: matches the layout of the issuer's reference page
+     (header, status banner, 15 labelled rows, Russian/English footer). */
+  function renderInvitationCard(rec, opts) {
+    opts = opts || {};
+    var meta = statusMeta(rec ? rec.status : "notfound");
+    var h1Alt = tAlt("h1");
+
+    var html = '<div class="verify-wrap"><article class="verify-card">';
+    html += '<header class="verify-head"><h1>' + esc(t("h1")) +
+      (h1Alt ? "<span>" + esc(h1Alt) + "</span>" : "") + "</h1></header>";
+    html += '<div class="verify-status verify-status--' + esc(meta.cls) + '">' +
+      "<strong>" + esc(meta.title) + "</strong>" +
+      (meta.sub ? "<span>" + esc(meta.sub) + "</span>" : "") + "</div>";
+
+    if (!rec) {
+      html += '<div class="verify-form"><p style="margin:0 0 16px">' +
+        esc(t("notFoundBody")) + "</p>" + lookupFormHtml(opts.code || "", true) + "</div>";
+    } else {
+      var H = rec.holder || {};
+      var T = rec.trip || {};
+
+      html += '<dl class="verify-rows">';
+      html += row("lblVoucherNo", rec.code);
+      html += row("lblIssuedBy", cfg.operatorName);
+      html += row("lblLicence", cfg.operatorLicence);
+      html += row("lblTaxId", cfg.operatorTaxId);
+      html += row("lblSurname", H.surname);
+      html += row("lblGiven", H.given);
+      html += row("lblPassport", maskPassport(H.passport));
+      html += row("lblDob", fmtDate(H.dob));
+      html += row("lblGender", H.gender);
+      html += row("lblNationality", H.nationality);
+      html += row("lblMultiplicity", tripMultiplicity(T.multiplicity));
+      html += row("lblEntry", fmtDate(T.entry));
+      html += row("lblExit", fmtDate(T.exit));
+      html += row("lblPurpose", T.purpose);
+      html += row("lblStay", T.stay);
+      if (clean(rec.note)) html += row("lblNote", rec.note);
+      html += "</dl>";
+
+      html += '<footer class="verify-foot"><p>' + esc(t("footText")) +
+        '<br><span lang="en">' + esc(tAlt("footText") || t("footTextAlt")) + "</span></p>" +
+        '<p class="verify-meta">' + esc(t("issuedInline")) + ": " + esc(fmtStamp(rec.issuedAt)) +
+        "</p></footer>";
+    }
+
+    html += "</article></div>";
+    return html;
   }
 
   /* Renders one voucher card. rec === null -> "not found" card. */
@@ -586,7 +642,7 @@
     }
 
     fetchRecord(code).then(function (rec) {
-      app.innerHTML = demoNoticeHtml() + renderCard(rec, { code: clean(code) });
+      app.innerHTML = demoNoticeHtml() + renderInvitationCard(rec, { code: clean(code) });
 
       if (rec) {
         document.title = rec.code + " \u00b7 " + t("h1");

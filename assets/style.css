@@ -660,3 +660,101 @@ textarea {
   .admin-rec .mono { min-width: 0; }
   .admin-rec .rec-name { flex-basis: 100%; }
 }
+
+/* ---------- Invitation-style verification card ----------
+   Public check pages use this layout (same structure as the issuer's
+   reference page): navy/white card, bilingual labels, status banner. */
+
+body[data-page="verify"] {
+  padding: 28px 16px;
+  background: #f4f7fb;
+}
+
+.verify-wrap { max-width: 860px; margin: 0 auto; }
+
+.verify-card {
+  background: #fff;
+  border: 1px solid #e2e8ef;
+  border-radius: 16px;
+  box-shadow: 0 12px 34px rgba(11, 61, 107, .09);
+  overflow: hidden;
+}
+
+.verify-head {
+  padding: 22px 28px;
+  border-bottom: 1px solid #e2e8ef;
+  background: linear-gradient(180deg, #fff, #f8fbff);
+}
+.verify-head h1 { margin: 0; font-size: 22px; line-height: 1.25; color: #16202b; }
+.verify-head h1 span {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: #5c6b7a;
+}
+
+.verify-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  padding: 15px 28px;
+  font-size: 16px;
+}
+.verify-status span { font-size: 14px; opacity: .75; }
+.verify-status--valid { background: #e8f6ef; color: #137a4b; }
+.verify-status--revoked { background: #fdeceb; color: #a3242b; }
+.verify-status--expired { background: #fdf4e2; color: #8a5a00; }
+.verify-status--notfound { background: #f3f5f7; color: #5c6b7a; }
+
+.verify-rows { margin: 0; padding: 6px 28px 12px; }
+.verify-rows > div {
+  display: grid;
+  grid-template-columns: minmax(240px, 38%) 1fr;
+  gap: 6px 22px;
+  padding: 13px 0;
+  border-bottom: 1px solid #e2e8ef;
+}
+.verify-rows > div:last-child { border-bottom: none; }
+.verify-rows dt { color: #5c6b7a; font-size: 14px; }
+.verify-rows dt span { display: block; font-size: 12.5px; opacity: .8; }
+.verify-rows dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  word-break: break-word;
+  color: #16202b;
+}
+.verify-rows dd.mono { font-family: inherit; }
+
+.verify-foot {
+  padding: 18px 28px 24px;
+  border-top: 1px solid #e2e8ef;
+  background: #fafcff;
+  font-size: 13.5px;
+  color: #5c6b7a;
+}
+.verify-foot p { margin: 0 0 6px; }
+.verify-meta { font-size: 12.5px; opacity: .85; }
+
+.verify-form { padding: 22px 28px 26px; }
+.verify-form label { display: block; font-size: 14px; color: #5c6b7a; margin-bottom: 8px; }
+.verify-form input {
+  width: 100%; padding: 13px 15px; font-size: 16px;
+  border: 1.5px solid #e2e8ef; border-radius: 10px;
+  background: #fff; color: #16202b;
+}
+.verify-form input:focus { outline: none; border-color: #0b3d6b; }
+.verify-form button {
+  margin-top: 14px; padding: 13px 28px; border: none; border-radius: 999px;
+  background: #0b3d6b; color: #fff; font-size: 15px; font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 620px) {
+  .verify-rows > div { grid-template-columns: 1fr; gap: 2px; }
+  .verify-head, .verify-status, .verify-rows, .verify-foot, .verify-form {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
