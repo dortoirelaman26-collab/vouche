@@ -1,12 +1,15 @@
 # Cloudflare Pages + D1 database — LIVE
 
-**The site is already deployed:** https://check-globalvoyezh.pages.dev
-**Admin:** https://check-globalvoyezh.pages.dev/admin.html
+**The site is already deployed:** https://check.globalvoyezh.site
+**Admin:** https://check.globalvoyezh.site/admin.html
+**Free fallback:** https://check-globalvoyezh.pages.dev
 **Repository:** https://github.com/dortoirelaman26-collab/vouche
 
-`vouche.pages.dev` belongs to another site, so the project is named
-`check-globalvoyezh`. The site detects its own address automatically;
-`siteUrl` is empty on purpose.
+`vouche.pages.dev` belongs to another site, so the Pages project is named
+`check-globalvoyezh`. The custom domain `check.globalvoyezh.site` is attached
+with a CNAME to `check-globalvoyezh.pages.dev` and has free HTTPS.
+`siteUrl` is set to `https://check.globalvoyezh.site/` in the D1 `company`
+table (edit it in `/company.html` if the domain changes).
 
 ## Update the live site
 
@@ -148,15 +151,16 @@ Changes are live immediately — the check API sends `Cache-Control: no-store`.
 
 ---
 
-## Later: your own domain
+## Your own domain (already configured)
 
-1. Buy a domain (Cloudflare Registrar, Porkbun, Namecheap… ~$10/year).
-2. Project → **Settings → Custom domains → Set up a domain** → enter e.g.
-   `check.yourcompany.com`.
-3. Add the DNS record Cloudflare shows at your registrar.
-4. Change `siteUrl` in `data/vouchers.js` to `https://check.yourcompany.com`,
-   commit and push. Regenerate any QR codes you already printed.
-5. Tick **Enforce HTTPS** (free certificate).
+1. Domain `globalvoyezh.site` was bought through Cloudflare Registrar.
+2. Pages project → **Settings → Custom domains**: `check.globalvoyezh.site`.
+3. DNS in the Cloudflare zone: `CNAME check → check-globalvoyezh.pages.dev`
+   (DNS only / grey cloud).
+4. Public URL for QR codes and links is stored in the D1 `company` table as
+   `site_url = https://check.globalvoyezh.site/`. Change it in `/company.html`
+   if the domain changes; no code deploy is needed.
+5. HTTPS certificate is issued automatically by Cloudflare.
 
 ## Notes / limits
 

@@ -3,9 +3,10 @@
 Russian-language verification site. Voucher records live in a **Cloudflare D1**
 database, not in a public file.
 
-- Public check: `https://check-globalvoyezh.pages.dev/verify.html?code=CODE`
-- Admin (password protected): `https://check-globalvoyezh.pages.dev/admin.html`
-- Company details admin: `https://check-globalvoyezh.pages.dev/company.html`
+- Public check: `https://check.globalvoyezh.site/verify.html?code=CODE`
+- Admin (password protected): `https://check.globalvoyezh.site/admin.html`
+- Company details admin: `https://check.globalvoyezh.site/company.html`
+- Free fallback: `https://check-globalvoyezh.pages.dev`
 
 ## Files
 
