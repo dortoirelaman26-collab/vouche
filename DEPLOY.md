@@ -144,8 +144,13 @@ add, change or delete any record.
 1. Site URL is filled in automatically.
 2. Enter the password → **Log in**.
 3. **Load records** to see the database.
-4. Fill the voucher form → **Publish this voucher**.
+4. Click **New voucher**, fill the form → **Publish this voucher**.
 5. **Edit** loads a record back into the form; **Delete this voucher** removes it.
+
+**Creating vouchers is unlimited.** Publishing a new number never deletes any
+other voucher. The old record is removed only when you click **Edit**, change
+the voucher number, and publish (a deliberate rename). If the form still shows
+a previous number, click **New voucher** to start clean.
 
 Changes are live immediately — the check API sends `Cache-Control: no-store`.
 
