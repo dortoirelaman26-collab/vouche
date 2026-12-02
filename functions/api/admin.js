@@ -191,8 +191,12 @@ export async function onRequest(context) {
       const h = rec.holder || {};
       const tr = rec.trip || {};
       const status = ["valid", "revoked", "expired"].indexOf(rec.status) >= 0 ? rec.status : "valid";
+      /* Renaming an existing voucher is the ONLY case where an old row may
+         be removed, and the client must say so explicitly. A normal publish
+         (new voucher, or saving changes to the same number) never deletes
+         any other record. */
       const old = norm(body.oldCode);
-      if (old && old !== code) {
+      if (body.rename === true && old && old !== code) {
         await env.DB.prepare("DELETE FROM vouchers WHERE code_norm = ?").bind(old).run();
       }
 

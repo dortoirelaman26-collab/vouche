@@ -734,6 +734,7 @@
       "</div>" +
       '<div class="btn-row">' +
       '<button class="btn" type="button" data-c-login>Log in</button>' +
+      '<button class="btn btn--ghost" type="button" data-c-new>New voucher</button>' +
       '<button class="btn btn--ghost" type="button" data-c-list>Load records</button>' +
       '<button class="btn btn--ghost" type="button" data-c-save>Publish this voucher</button>' +
       '<button class="btn btn--ghost" type="button" data-c-delete>Delete this voucher</button>' +
@@ -903,9 +904,12 @@
       btn.addEventListener("click", function () { window.print(); });
     });
 
-    /* Fill the builder form from a record returned by the API. */
-    var currentCode = "";
-    function fillForm(rec) {
+    /* Fill the builder form from a record returned by the API.
+       Only an explicit "Edit" click marks a record as being edited; a new
+       voucher is never linked to an existing one, so publishing can never
+       delete another voucher. */
+    var editingCode = "";
+    function fillForm(rec, forEdit) {
       if (!rec) return;
       var flat = {
         code: rec.code,
@@ -927,7 +931,17 @@
       $$("input, select, textarea", builder).forEach(function (el) {
         if (flat[el.name] != null) el.value = String(flat[el.name]);
       });
-      currentCode = flat.code || "";
+      editingCode = forEdit ? (flat.code || "") : "";
+      refresh();
+    }
+
+    /* Start a blank voucher without touching any saved record. */
+    function resetForm() {
+      $$("input, select, textarea", builder).forEach(function (el) {
+        if (el.tagName === "SELECT") el.selectedIndex = 0;
+        else el.value = "";
+      });
+      editingCode = "";
       refresh();
     }
 
@@ -980,6 +994,11 @@
       }).catch(function (e) { say(e.message, true); });
     });
 
+    $("[data-c-new]", app).addEventListener("click", function () {
+      resetForm();
+      say("New voucher form ready. Enter a new number and publish - saved vouchers are kept.");
+    });
+
     $("[data-c-list]", app).addEventListener("click", function () {
       rememberBase();
       call("/api/admin?action=list").then(function (j) {
@@ -1001,8 +1020,8 @@
             items.forEach(function (r) {
               if (normCode(r.code) === normCode(btn.getAttribute("data-c-edit"))) found = r;
             });
-            fillForm(found);
-            say("Loaded " + (found ? found.code : "") + " into the form. Publish to save changes.");
+            fillForm(found, true);
+            say("Editing " + (found ? found.code : "") + ". Publish to save changes.");
           });
         });
       }).catch(function (e) { say(e.message, true); });
@@ -1012,12 +1031,17 @@
       rememberBase();
       var rec = refresh();
       if (!rec.code) return say("Enter a voucher number first.", true);
+      /* Only send oldCode when the user loaded a record with Edit and then
+         changed its number. Creating a new voucher sends no old code at all. */
+      var oldCode = editingCode && normCode(editingCode) !== normCode(rec.code) ? editingCode : "";
       call("/api/admin?action=save", {
         method: "POST",
-        body: JSON.stringify({ record: rec, oldCode: currentCode }),
+        body: JSON.stringify({ record: rec, oldCode: oldCode, rename: !!oldCode }),
       }).then(function (j) {
-        currentCode = j.code;
-        say("Published " + j.code + ". It can now be verified online.");
+        /* Back to create mode: the next publish is a new record and cannot
+           remove the one we just saved. */
+        editingCode = "";
+        say("Published " + j.code + ". It can now be verified online. Saved vouchers were not changed.");
       }).catch(function (e) { say(e.message, true); });
     });
 
@@ -1030,13 +1054,14 @@
         method: "POST",
         body: JSON.stringify({ code: rec.code }),
       }).then(function (j) {
-        if (normCode(currentCode) === normCode(j.code)) currentCode = "";
+        if (normCode(editingCode) === normCode(j.code)) editingCode = "";
         say("Deleted " + j.code + ".");
       }).catch(function (e) { say(e.message, true); });
     });
 
-    if (records[0]) fillForm(records[0]);
-    else refresh();
+    /* Start with an empty new-voucher form instead of pre-loading a demo
+       record, so the first publish is always clean. */
+    resetForm();
   }
 
   /* --------------------------------------------------------- page: company */
